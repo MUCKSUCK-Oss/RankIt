@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RankIt</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">
+      <span>RankIt</span>
+      <p>Debate Less. Know Best.</p>
+    </div>
+
+    <div class="nav-section">
+      <p class="nav-label">Categories</p>
+      <div class="nav-item active" data-cat="NBA Basketball">🏀 NBA Basketball</div>
+      <div class="nav-item" data-cat="Marvel">🦸 Marvel</div>
+      <div class="nav-item" data-cat="DC">🦇 DC</div>
+      <div class="nav-item" data-cat="Naruto">🍥 Naruto</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-item">🔖 Saved Rankings</div>
+      <div class="nav-item">🕐 History</div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search for players, characters..." />
+        <button onclick="addCharacter()">Add</button>
+      </div>
+    </div>
+
+    <!-- CATEGORY HEADER -->
+    <div class="category-header">
+      <h1 id="categoryTitle">🏀 NBA Basketball</h1>
+      <p id="categoryDesc">The ultimate ranking of NBA legends based on stats, achievements and impact.</p>
+      <button class="new-comparison-btn" onclick="rankAll()">+ Rank Now</button>
+    </div>
+
+    <!-- CHIPS ROW -->
+    <div class="chips-row" id="chipsRow"></div>
+
+    <!-- CONTENT AREA -->
+    <div class="content-area">
+
+      <!-- TIER LIST -->
+      <div class="tier-list" id="tierList">
+        <div class="tier-row" data-tier="S"><div class="tier-label s">S<br><span>Legendary</span></div><div class="tier-content" id="tier-S"></div></div>
+        <div class="tier-row" data-tier="A"><div class="tier-label a">A<br><span>Elite</span></div><div class="tier-content" id="tier-A"></div></div>
+        <div class="tier-row" data-tier="B"><div class="tier-label b">B<br><span>Great</span></div><div class="tier-content" id="tier-B"></div></div>
+        <div class="tier-row" data-tier="C"><div class="tier-label c">C<br><span>Average</span></div><div class="tier-content" id="tier-C"></div></div>
+        <div class="tier-row" data-tier="D"><div class="tier-label d">D<br><span>Below Avg</span></div><div class="tier-content" id="tier-D"></div></div>
+        <div class="tier-row" data-tier="F"><div class="tier-label f">F<br><span>Not Impactful</span></div><div class="tier-content" id="tier-F"></div></div>
+      </div>
+
+      <!-- DETAIL PANEL -->
+      <div class="detail-panel" id="detailPanel">
+        <p class="detail-empty">Select a character to see their stats</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
