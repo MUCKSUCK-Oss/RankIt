@@ -17,7 +17,6 @@ const categoryEmojis = {
   "Naruto": "🍥"
 };
 
-// CATEGORY SWITCHING
 document.querySelectorAll('.nav-item[data-cat]').forEach(item => {
   item.addEventListener('click', () => {
     document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
@@ -32,7 +31,6 @@ document.querySelectorAll('.nav-item[data-cat]').forEach(item => {
   });
 });
 
-// ADD CHARACTER
 function addCharacter() {
   const input = document.getElementById('searchInput');
   const val = input.value.trim();
@@ -47,12 +45,10 @@ function addCharacter() {
   renderChips();
 }
 
-// ENTER KEY
 document.getElementById('searchInput').addEventListener('keydown', e => {
   if (e.key === 'Enter') addCharacter();
 });
 
-// RENDER CHIPS
 function renderChips() {
   const row = document.getElementById('chipsRow');
   row.innerHTML = '';
@@ -68,7 +64,6 @@ function renderChips() {
   });
 }
 
-// REMOVE CHARACTER
 function removeCharacter(i) {
   characters.splice(i, 1);
   renderChips();
@@ -76,19 +71,16 @@ function removeCharacter(i) {
   clearDetailPanel();
 }
 
-// CLEAR TIERS
 function clearTiers() {
   ['S','A','B','C','D','F'].forEach(t => {
     document.getElementById('tier-' + t).innerHTML = '';
   });
 }
 
-// CLEAR DETAIL PANEL
 function clearDetailPanel() {
   document.getElementById('detailPanel').innerHTML = '<p class="detail-empty">Select a character to see their stats</p>';
 }
 
-// RANK ALL
 async function rankAll() {
   if (characters.length === 0) {
     alert('Add at least one character first!');
@@ -119,7 +111,6 @@ Respond ONLY with a valid JSON array. No markdown, no backticks, no explanation.
 Example:
 [{"name":"LeBron James","tier":"S","nickname":"King James","meta":"LA Lakers • #23 • SF","quote":"I like pressure.","stats":{"peakPerformance":95,"careerLongevity":98,"championships":80,"individualAwards":92,"impactLegacy":96,"clutchFactor":88},"statBoxes":[{"label":"Championships","value":"4"},{"label":"MVP Awards","value":"4"},{"label":"All-Star","value":"21"},{"label":"Points","value":"40K+"}]}]`;
 
-  // Show loading
   ['S','A','B','C','D','F'].forEach(t => {
     document.getElementById('tier-' + t).innerHTML = '<span style="color:#444; font-size:13px;">ranking...</span>';
   });
@@ -141,7 +132,6 @@ Example:
     text = text.replace(/```json|```/g, '').trim();
     const rankings = JSON.parse(text);
 
-    // Fetch Wikipedia images for each character
     await Promise.all(rankings.map(async (r) => {
       const img = await getWikipediaImage(r.name);
       r.image = img;
@@ -164,7 +154,6 @@ Example:
   }
 }
 
-// GET WIKIPEDIA IMAGE
 async function getWikipediaImage(name) {
   try {
     const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(name)}`;
@@ -176,7 +165,6 @@ async function getWikipediaImage(name) {
   }
 }
 
-// RENDER RANKINGS
 function renderRankings(rankings) {
   rankings.forEach(r => {
     const tier = r.tier.toUpperCase();
@@ -197,7 +185,6 @@ function renderRankings(rankings) {
   });
 }
 
-// SHOW DETAIL PANEL
 function showDetail(r) {
   document.querySelectorAll('.char-card').forEach(c => c.classList.remove('selected'));
   event.currentTarget.classList.add('selected');
