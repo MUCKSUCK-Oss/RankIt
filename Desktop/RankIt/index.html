@@ -8,7 +8,6 @@
 </head>
 <body>
 
-  <!-- SIDEBAR -->
   <div class="sidebar">
     <div class="logo">
       <span>RankIt</span>
@@ -29,10 +28,8 @@
     </div>
   </div>
 
-  <!-- MAIN CONTENT -->
   <div class="main">
 
-    <!-- TOP BAR -->
     <div class="topbar">
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="Search for players, characters..." />
@@ -40,20 +37,16 @@
       </div>
     </div>
 
-    <!-- CATEGORY HEADER -->
     <div class="category-header">
       <h1 id="categoryTitle">🏀 NBA Basketball</h1>
       <p id="categoryDesc">The ultimate ranking of NBA legends based on stats, achievements and impact.</p>
       <button class="new-comparison-btn" onclick="rankAll()">+ Rank Now</button>
     </div>
 
-    <!-- CHIPS ROW -->
     <div class="chips-row" id="chipsRow"></div>
 
-    <!-- CONTENT AREA -->
     <div class="content-area">
 
-      <!-- TIER LIST -->
       <div class="tier-list" id="tierList">
         <div class="tier-row" data-tier="S"><div class="tier-label s">S<br><span>Legendary</span></div><div class="tier-content" id="tier-S"></div></div>
         <div class="tier-row" data-tier="A"><div class="tier-label a">A<br><span>Elite</span></div><div class="tier-content" id="tier-A"></div></div>
@@ -63,7 +56,6 @@
         <div class="tier-row" data-tier="F"><div class="tier-label f">F<br><span>Not Impactful</span></div><div class="tier-content" id="tier-F"></div></div>
       </div>
 
-      <!-- DETAIL PANEL -->
       <div class="detail-panel" id="detailPanel">
         <p class="detail-empty">Select a character to see their stats</p>
       </div>
